@@ -1,0 +1,244 @@
+:root {
+    --fundo: #E8E4D8;
+    --painel: #F5F2E9;
+    --verde: #243D32;
+    --verde-claro: #526C55;
+    --oliva: #B8B58A;
+    --terracota: #C56F50;
+    --texto: #26362D;
+    --texto-claro: #EDE9DC;
+    --borda: #D2CCBD;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 40px;
+    background-color: var(--fundo);
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* ESTRUTURA PRINCIPAL */
+.caixa-principal {
+    width: 100%;
+    max-width: 1050px;
+    background-color: var(--painel);
+    display: grid;
+    grid-template-columns: 0.8fr 1.2fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+    padding: 0;
+    border: 1px solid var(--borda);
+    box-shadow: 12px 12px 0px rgba(36, 61, 50, 0.08);
+    text-align: left;
+}
+
+/* TÍTULO - COLUNA ESQUERDA */
+h1 {
+    grid-column: 1;
+    grid-row: 1 / 3;
+    margin: 0;
+    padding: 55px 35px;
+    background-color: var(--verde);
+    color: var(--texto-claro);
+    font-size: 38px;
+    line-height: 1.25;
+    font-weight: 700;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    flex-direction: column;
+    letter-spacing: -1px;
+    border-right: 6px solid var(--terracota);
+}
+
+h1::after {
+    content: "TECNOLOGIA • SOCIEDADE • FUTURO";
+    display: block;
+    font-size: 10px;
+    letter-spacing: 2px;
+    line-height: 1.8;
+    color: var(--oliva);
+    margin-top: 30px;
+    font-weight: normal;
+}
+
+/* ÁREA DA PERGUNTA */
+.caixa-perguntas {
+    grid-column: 2;
+    grid-row: 1;
+    margin: 0;
+    padding: 50px 45px 35px;
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--borda);
+    color: var(--texto);
+    font-size: 17px;
+    line-height: 1.9;
+    font-weight: 400;
+    position: relative;
+}
+
+/* DETALHE DA PERGUNTA */
+.caixa-perguntas::before {
+    content: "QUESTÃO";
+    display: block;
+    color: var(--terracota);
+    font-size: 11px;
+    font-weight: bold;
+    letter-spacing: 3px;
+    margin-bottom: 20px;
+}
+
+/* ALTERNATIVAS */
+.caixa-alternativas {
+    grid-column: 2;
+    grid-row: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0;
+    padding: 0 45px 45px;
+}
+
+/* BOTÕES */
+button {
+    background-color: transparent;
+    border: none;
+    border-bottom: 1px solid var(--borda);
+    border-right: 1px solid var(--borda);
+    padding: 25px 20px;
+    color: var(--texto);
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.7;
+    text-align: left;
+    cursor: pointer;
+    transition: 0.25s ease;
+    min-height: 150px;
+}
+
+/* ALTERNÂNCIA VISUAL */
+button:nth-child(2) {
+    border-right: none;
+}
+
+/* HOVER */
+button:hover {
+    background-color: var(--verde);
+    color: var(--texto-claro);
+    box-shadow: inset 0 -4px 0 var(--terracota);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--terracota);
+    outline-offset: -3px;
+}
+
+/* RESULTADO */
+.caixa-resultado {
+    grid-column: 2;
+    grid-row: 2;
+    display: none;
+    margin: 0 45px 45px;
+    padding: 30px;
+    background-color: var(--verde);
+    color: var(--texto-claro);
+    border-left: 6px solid var(--terracota);
+    line-height: 1.8;
+}
+
+.texto-resultado {
+    color: var(--texto-claro);
+}
+
+/* RESPONSIVIDADE */
+@media (max-width: 750px) {
+    body {
+        padding: 20px;
+    }
+
+    .caixa-principal {
+        grid-template-columns: 1fr;
+    }
+
+    h1 {
+        grid-column: 1;
+        grid-row: 1;
+        padding: 30px;
+        font-size: 30px;
+        border-right: none;
+        border-bottom: 5px solid var(--terracota);
+    }
+
+    h1::after {
+        margin-top: 18px;
+    }
+
+    .caixa-perguntas {
+        grid-column: 1;
+        grid-row: 2;
+        padding: 30px;
+        font-size: 15px;
+    }
+
+    .caixa-alternativas {
+        grid-column: 1;
+        grid-row: 3;
+        padding: 0 30px 30px;
+    }
+
+    button {
+        min-height: 130px;
+        padding: 18px;
+    }
+
+    .caixa-resultado {
+        grid-column: 1;
+        grid-row: 3;
+        margin: 0 30px 30px;
+    }
+}
+
+@media (max-width: 500px) {
+    body {
+        padding: 12px;
+    }
+
+    h1 {
+        font-size: 27px;
+        padding: 25px;
+    }
+
+    .caixa-perguntas {
+        padding: 25px;
+        line-height: 1.8;
+    }
+
+    .caixa-alternativas {
+        grid-template-columns: 1fr;
+        padding: 0 25px 25px;
+    }
+
+    button {
+        border-right: none;
+        min-height: auto;
+        padding: 20px;
+    }
+
+    button:nth-child(2) {
+        border-right: none;
+    }
+
+    .caixa-resultado {
+        margin: 0 25px 25px;
+        padding: 22px;
+    }
+}
